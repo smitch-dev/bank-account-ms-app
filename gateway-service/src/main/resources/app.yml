@@ -1,0 +1,17 @@
+server:
+  port: 8888
+
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: customers
+          uri: http://localhost:8085/
+          predicates:
+            - Path=/customers/**
+
+        - id: accounts
+          uri: http://localhost:8086/
+          predicates:
+            - Path=/accounts/**
+
